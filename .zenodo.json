@@ -1,0 +1,13 @@
+{
+  "title": "hls4ml on a shared cluster: Job templates, predictions and measurements for building and validating hls4ml designs on data-center FPGAs",
+  "upload_type": "software",
+  "description": "Kubernetes Job templates, controller, instrumentation, pre-registered predictions with verdicts, raw measurements (cgroup memory and CPU, Vivado logs and reports, card outputs) and analysis scripts for 90 hls4ml builds for the AMD Alveo U55C and U250 on the National Research Platform. Companion to the paper \"Deploying hls4ml Neural Networks on Data-Center FPGAs in a Shared Cluster: Measured Costs, Failures, and Job Rules\".",
+  "creators": [
+    {"name": "Bhat, Anish", "affiliation": "University of California San Diego", "orcid": "0009-0006-4897-2855"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["hls4ml", "FPGA", "Alveo U55C", "Alveo U250", "Kubernetes", "shared clusters", "high-level synthesis", "research computing"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/fastmachinelearning/hls4ml", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}

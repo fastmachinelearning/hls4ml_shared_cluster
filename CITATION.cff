@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this kit or its data, please cite it as below."
+title: "hls4ml on a shared cluster: Job templates, predictions and measurements for building and validating hls4ml designs on data-center FPGAs"
+type: software
+authors:
+  - family-names: Bhat
+    given-names: Anish
+    affiliation: University of California San Diego
+    orcid: "https://orcid.org/0009-0006-4897-2855"
+license: Apache-2.0
+repository-code: "https://github.com/fastmachinelearning/hls4ml_shared_cluster"
+keywords:
+  - hls4ml
+  - FPGA
+  - Kubernetes
+  - shared clusters
