@@ -93,7 +93,7 @@ spec:
           fi
           echo ok > $OUT/link_outcome.txt
           # how many synthesis runs actually ran at once, and when the synthesis step started and ended
-          grep -o '[0-9]* jobs running' $OUT/vpp_link.log | awk '{print $1}' | sort -n | tail -1 > $OUT/synth_jobs_max.txt || true
+          grep -oE '[0-9]+ jobs? running' $OUT/vpp_link.log | awk '{print $1}' | sort -n | tail -1 > $OUT/synth_jobs_max.txt || true
           grep -E 'Run vpl: Step (synth|impl): (Started|Completed)' $OUT/vpp_link.log > $OUT/vpl_steps.txt || true
           echo "synth_jobs requested $SYNTH_JOBS, max seen $(cat $OUT/synth_jobs_max.txt)"; cat $OUT/vpl_steps.txt
 

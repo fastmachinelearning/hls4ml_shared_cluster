@@ -46,3 +46,15 @@ Both pinned node pools (Xeon E5-2697 v3, EPYC 7742) were full when the first lin
 nodes chosen by the scheduler, as in earlier rounds. Peak memory (J2-J7, J10) is compared directly. Link and
 synthesis-step times (J8, J9) are compared after dividing by each link's 10 s CPU benchmark (cpu_bench_s.txt), and
 also reported raw with the node's CPU type. No prediction threshold was changed.
+
+## Same-node pairs (committed before the pair Jobs ran)
+
+The link-time predictions above (J8, J9) could not be tested with links on different nodes. For each design, the N = 2
+and N = 8 links are rerun in one pod (two containers, each 8 CPU / 40 Gi, own cgroup), so both start together on the
+same node. Earlier, two copies of one link sharing a node took 1-7% longer than one alone; that applies to both links
+of a pair alike.
+
+- **J11 (time cost).** For each design, the N = 2 link takes 10-60% longer than the N = 8 link of the same pair.
+- **J12 (synthesis step).** For each design, the synthesis step at N = 2 takes 1.8-3.5 times as long as at N = 8.
+- **J13 (reproduction).** Peaks within 10% of this round's earlier links at the same N (N = 2 at or below 20 GiB again),
+  and routed WNS identical to the earlier links of the same design.
