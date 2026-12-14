@@ -9,13 +9,8 @@ spec:
   template:
     spec:
       restartPolicy: Never
-      # all links of this round run on one CPU type, so link times are comparable across settings
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-            - matchExpressions:
-              - {key: kubernetes.io/hostname, operator: In, values: [__POOL__]}
+      nodeSelector:
+        topology.kubernetes.io/region: us-west
       containers:
       - name: build
         image: gitlab-registry.nrp-nautilus.io/nrp/coder-images/vivado-vitis@sha256:92345d9af99ad2aa2265578bd789a94186949196bebe9a4839600f87bab5cecb

@@ -39,3 +39,10 @@ peak process memory (cgroup anon) overall and after the synthesis step, peak inc
 
 A prediction holds only if it holds for every design it covers. A link that does not finish (OOM, node loss) is
 re-run once at the same N; its first attempt is reported. Anything found after looking at the data is labelled post hoc.
+
+## Amendment (before the 12 remaining links were launched)
+
+Both pinned node pools (Xeon E5-2697 v3, EPYC 7742) were full when the first link was submitted, so all links run on
+nodes chosen by the scheduler, as in earlier rounds. Peak memory (J2-J7, J10) is compared directly. Link and
+synthesis-step times (J8, J9) are compared after dividing by each link's 10 s CPU benchmark (cpu_bench_s.txt), and
+also reported raw with the node's CPU type. No prediction threshold was changed.

@@ -10,7 +10,8 @@
 #   POOL_NAME=epyc7742 ./launch_sj.sh all
 set -e
 cd "$(dirname "$0")"
-case "${POOL_NAME:-xeon2697v3}" in
+case "${POOL_NAME:-any}" in
+  any) POOL="any" ;;
   xeon2697v3) POOL="nautilus-it-cpu03.fullerton.edu, nautilus-it-cpu04.fullerton.edu, nautilus-it-cpu05.fullerton.edu, nautilus-it-cpu06.fullerton.edu, nautilus-it-cpu07.fullerton.edu, nautilus-it-cpu11.fullerton.edu, nautilus-it-cpu12.fullerton.edu" ;;
   epyc7742)   POOL="node-2-2.sdsc.optiputer.net, node-2-6.sdsc.optiputer.net, node-2-7.sdsc.optiputer.net, node-2-8.sdsc.optiputer.net" ;;
   *) echo "POOL_NAME must be xeon2697v3 or epyc7742"; exit 1 ;;
