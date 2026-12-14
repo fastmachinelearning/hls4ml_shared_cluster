@@ -1,0 +1,41 @@
+# Synthesis-jobs round: predictions (commit before any Job of this round runs)
+
+**Question.** The link's peak memory comes during Vivado's block-level synthesis, when it runs up to 8 synthesis
+jobs at once (138 module runs for a U55C link). If the number of parallel synthesis runs
+(`v++ --vivado.synth.jobs N`) is reduced, how much does the peak fall, and how much longer does the link take?
+
+**Design of the round.** 13 links, all with the study setup (hls4ml 8912ed2, Vitis 2024.2, U55C, SLR2, 8 CPU / 40 Gi
+link Job, no card stage), all pinned to one CPU type (Xeon E5-2697 v3, Fullerton nodes; fallback EPYC 7742 if the
+pool is full, recorded in config_link.txt). The only change from earlier links is `--vivado.synth.jobs N`.
+
+| design | N | earlier link on Xeon E5-2697 v3 (default jobs) | earlier peak (GiB) |
+|---|---|---|---|
+| jet, RF=4, 16-bit, Resource | 1, 2, 4, 8, 16 | 188 min (hls4ml main) | 27.5-30.3 |
+| big, RF=4, w8, Resource | 2, 4, 8, 16 | 220 min | 29.4-30.0 |
+| wa-cookie, RF=1, 8-bit, Resource (random sample) | 2, 4, 8, 16 | 141 min | 26.2 |
+
+Measured per link (sj_extract.py): most synthesis runs seen at once in the v++ log, link time, synthesis-step time,
+peak process memory (cgroup anon) overall and after the synthesis step, peak including page cache, routed WNS.
+
+## Predictions
+
+- **J1 (the option works).** For N <= 8 the largest number of synthesis runs the v++ log reports at once equals N.
+  For N = 16 it is above 8.
+- **J2 (reproduction).** At N = 8 each design peaks within 10% of its earlier peak (table above).
+- **J3 (monotone).** For each design, peak process memory does not increase as N decreases
+  (N = 16 >= 8 >= 4 >= 2 >= 1, with 0.5 GiB tolerance).
+- **J4 (the useful rule).** At N = 2 every design peaks at or below 20 GiB, so a 24 Gi link Job would have been enough.
+- **J5.** At N = 4 every design peaks between 16 and 24 GiB.
+- **J6.** At N = 16 every design either peaks at least 20% above its N = 8 peak or is killed for exceeding 40 Gi.
+- **J7 (memory after synthesis).** The peak after the synthesis step (placement, routing, bitstream) is within 10% across
+  all N for each design, and between 13 and 19 GiB.
+- **J8 (time).** Compared with N = 8 on the same CPU type, the link takes 25-100% longer at N = 2,
+  0-40% longer at N = 4, and within 10% at N = 16. At N = 1 (jet only) it takes at least 50% longer.
+- **J9 (synthesis step).** The synthesis step at N = 2 takes at least 2.5 times as long as at N = 8.
+- **J10 (results unchanged).** For each design, every N that completes gives the same routed outcome and the same
+  achieved clock; routed WNS differs by at most 0.05 ns across N.
+
+## Scoring
+
+A prediction holds only if it holds for every design it covers. A link that does not finish (OOM, node loss) is
+re-run once at the same N; its first attempt is reported. Anything found after looking at the data is labelled post hoc.
